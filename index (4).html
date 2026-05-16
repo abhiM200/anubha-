@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anubha Shankar — Social Media Marketing Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #f7f3ee;
+    --cream-dark: #ede8e0;
+    --ink: #1a1611;
+    --ink-light: #4a4540;
+    --ink-muted: #8a8078;
+    --gold: #b8935a;
+    --gold-light: #d4b07a;
+    --gold-pale: #f0e6d5;
+    --white: #ffffff;
+    --accent: #c5a882;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.2s;
+    transform: translate(-50%, -50%);
+    opacity: 0.6;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    mix-blend-mode: multiply;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 8rem 4rem 5rem;
+    position: relative;
+  }
+
+  .hero-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 7vw, 7rem);
+    font-weight: 300;
+    line-height: 0.9;
+    color: var(--ink);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-desc {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--ink-light);
+    max-width: 380px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .hero-cta {
+    margin-top: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 0.85rem 2.2rem;
+    background: var(--ink);
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--gold); }
+
+  .btn-ghost::after {
+    content: '→';
+    transition: transform 0.2s;
+  }
+
+  .btn-ghost:hover::after { transform: translateX(4px); }
+
+  .hero-right {
+    position: relative;
+    background: var(--cream-dark);
+    overflow: hidden;
+  }
+
+  .hero-visual {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-circle {
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    border: 1px solid var(--gold-light);
+    position: relative;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.6s forwards;
+  }
+
+  .hero-circle::before {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    border-radius: 50%;
+    border: 1px solid var(--gold-pale);
+  }
+
+  .hero-circle::after {
+    content: '';
+    position: absolute;
+    inset: 40px;
+    border-radius: 50%;
+    background: var(--gold-pale);
+    opacity: 0.5;
+  }
+
+  .hero-initials {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 7rem;
+    font-weight: 300;
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 3rem;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.1s forwards;
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--ink);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-top: 0.25rem;
+    display: block;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 4rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeIn 1s 1.5s forwards;
+  }
+
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .scroll-text {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  /* Section styles */
+  section { padding: 7rem 0; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 4rem; }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  /* About */
+  .about { background: var(--white); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 6rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+
+  .about-image-area {
+    position: relative;
+  }
+
+  .about-img-frame {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--cream-dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-img-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--gold-pale) 0%, var(--cream-dark) 100%);
+  }
+
+  .about-img-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem;
+    font-style: italic;
+    color: var(--gold);
+    opacity: 0.4;
+  }
+
+  .about-accent {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    width: 80%;
+    height: 80%;
+    border: 1px solid var(--gold-light);
+    z-index: -1;
+  }
+
+  .about-text p {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--ink-light);
+    margin-bottom: 1.5rem;
+  }
+
+  .about-highlights {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .highlight-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--cream);
+    border-left: 2px solid var(--gold);
+  }
+
+  .highlight-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--gold);
+    min-width: 3rem;
+  }
+
+  .highlight-desc {
+    font-size: 0.85rem;
+    color: var(--ink-light);
+    line-height: 1.5;
+  }
+
+  /* Services */
+  .services { background: var(--cream); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    margin-top: 4rem;
+    background: var(--cream-dark);
+  }
+
+  .service-card {
+    background: var(--cream);
+    padding: 3rem 2.5rem;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .service-card:hover { background: var(--white); }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+  }
+
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .service-icon svg {
+    width: 36px;
+    height: 36px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.5;
+  }
+
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  .service-desc {
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: var(--ink-muted);
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 2.5rem;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+
+  .service-card:hover::after { width: calc(100% - 5rem); }
+
+  /* Work / Case Studies */
+  .work { background: var(--ink); }
+
+  .work .section-label { color: var(--gold-light); }
+
+  .work .section-title { color: var(--cream); }
+
+  .work-grid {
+    margin-top: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    background: var(--ink-light);
+  }
+
+  .work-card {
+    background: var(--ink);
+    padding: 3.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .work-card:hover { background: #221e19; }
+
+  .work-card-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+  }
+
+  .work-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .work-card-desc {
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: var(--ink-muted);
+    margin-bottom: 2.5rem;
+  }
+
+  .work-metrics {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .work-metric-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    display: block;
+  }
+
+  .work-metric-lbl {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    display: block;
+    margin-top: 0.25rem;
+  }
+
+  .work-card-accent {
+    position: absolute;
+    top: 3.5rem;
+    right: 3.5rem;
+    width: 80px;
+    height: 80px;
+    border: 1px solid var(--ink-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-align: center;
+  }
+
+  /* Results / Analytics */
+  .results { background: var(--cream); }
+
+  .results-inner {
+    margin-top: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .results-numbers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .result-card {
+    padding: 2.5rem 2rem;
+    background: var(--white);
+    border-top: 2px solid var(--gold);
+    position: relative;
+  }
+
+  .result-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--ink);
+    display: block;
+    line-height: 1;
+  }
+
+  .result-lbl {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-top: 0.75rem;
+    display: block;
+  }
+
+  .results-text p {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--ink-light);
+    margin-bottom: 1.5rem;
+  }
+
+  .results-period {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    border: 1px solid var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 1rem;
+  }
+
+  /* Process */
+  .process { background: var(--white); }
+
+  .process-steps {
+    margin-top: 4rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 2rem;
+    left: calc(100% / 6);
+    right: calc(100% / 6);
+    height: 1px;
+    background: var(--gold-light);
+    z-index: 0;
+  }
+
+  .process-step {
+    padding: 0 2rem 2rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .process-dot {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: var(--white);
+    margin: 0 auto 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .process-step:hover .process-dot {
+    background: var(--gold);
+    color: var(--white);
+  }
+
+  .process-step-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  .process-step-desc {
+    font-size: 0.8rem;
+    line-height: 1.8;
+    color: var(--ink-muted);
+  }
+
+  /* Contact */
+  .contact { background: var(--cream-dark); }
+
+  .contact-inner {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contact-inner .section-title { margin-bottom: 1.5rem; }
+
+  .contact-inner p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--ink-light);
+    margin-bottom: 3rem;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 2rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.85rem;
+    color: var(--ink-light);
+    text-decoration: none;
+    padding: 0.75rem 2rem;
+    border: 1px solid var(--cream-dark);
+    background: var(--white);
+    transition: border-color 0.2s, color 0.2s;
+    width: 280px;
+    justify-content: center;
+  }
+
+  .contact-link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .contact-link-icon {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.5;
+  }
+
+  /* Certificate section */
+  .cert { background: var(--white); }
+
+  .cert-inner {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+    margin-top: 3rem;
+    padding: 3rem;
+    border: 1px solid var(--cream-dark);
+    background: var(--cream);
+  }
+
+  .cert-badge {
+    min-width: 80px;
+    height: 80px;
+    background: var(--gold-pale);
+    border: 1px solid var(--gold-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cert-badge svg {
+    width: 36px;
+    height: 36px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.5;
+  }
+
+  .cert-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .cert-info p {
+    font-size: 0.83rem;
+    line-height: 1.7;
+    color: var(--ink-muted);
+  }
+
+  .cert-detail {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--ink);
+    padding: 2.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .footer-copy {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* Reveal animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav { padding: 1.25rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 7rem 2rem 3rem; }
+    .hero-right { min-height: 350px; }
+    .hero-circle { width: 260px; height: 260px; }
+    .hero-initials { font-size: 4.5rem; }
+    .hero-stats { bottom: 1.5rem; gap: 2rem; }
+    .scroll-indicator { display: none; }
+    .container { padding: 0 2rem; }
+    section { padding: 5rem 0; }
+    .about-grid, .results-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .work-grid { grid-template-columns: 1fr; }
+    .results-numbers { grid-template-columns: 1fr 1fr; }
+    .process-steps { grid-template-columns: 1fr; }
+    .process-steps::before { display: none; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .about-accent { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Anubha Shankar</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-tag">Social Media Marketing Portfolio</p>
+    <h1 class="hero-name">
+      Anubha<br>
+      <em>Shankar</em>
+    </h1>
+    <p class="hero-desc">
+      Building engaging digital brands through strategy, creativity, and consistency. 
+      Specialist in Instagram growth, content planning, and brand storytelling.
+    </p>
+    <div class="hero-cta">
+      <a href="#work" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span class="scroll-text">Scroll to explore</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-circle">
+        <div class="hero-initials">AS</div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-number">3+</span>
+        <span class="stat-label">Instagram Pages</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">100+</span>
+        <span class="stat-label">Posts Planned</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">45%</span>
+        <span class="stat-label">Reach Growth</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <p class="section-label reveal">About</p>
+    <h2 class="section-title reveal">Passionate about<br><em>brands that connect</em></h2>
+    <div class="about-grid">
+      <div class="about-image-area reveal">
+        <div class="about-img-frame">
+          <div class="about-img-placeholder">AS</div>
+        </div>
+        <div class="about-accent"></div>
+      </div>
+      <div class="about-text reveal">
+        <p>
+          I'm Anubha Shankar, a social media marketer with a deep interest in branding, 
+          audience psychology, and digital growth strategies. With hands-on experience 
+          handling Instagram pages and product branding, I specialize in creating content 
+          that connects and converts.
+        </p>
+        <p>
+          My expertise spans Canva designing, content planning, Instagram marketing, 
+          caption writing, and engagement strategy — delivering end-to-end solutions 
+          that help brands grow authentically.
+        </p>
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <span class="highlight-num">3+</span>
+            <span class="highlight-desc">Instagram pages managed with consistent brand voice and engagement strategy</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-num">100+</span>
+            <span class="highlight-desc">Posts content-planned, designed, and scheduled across accounts</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-num">45%</span>
+            <span class="highlight-desc">Average reach increase achieved through strategic content and reels</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <p class="section-label reveal">What I Offer</p>
+    <h2 class="section-title reveal">Skills &amp; <em>Services</em></h2>
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <p class="service-num">01</p>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3 class="service-name">Social Media Management</h3>
+        <p class="service-desc">Expert in managing brand presence across platforms, scheduling posts, and maintaining consistent engagement with target audiences.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <p class="service-num">02</p>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3 class="service-name">Content Strategy</h3>
+        <p class="service-desc">Strategic content planning, caption writing, reel strategy, and trend research to create compelling narratives that resonate with audiences.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <p class="service-num">03</p>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <h3 class="service-name">Instagram Growth</h3>
+        <p class="service-desc">Driving organic growth through audience engagement, hashtag optimization, and data-driven posting strategies tailored to your niche.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <p class="service-num">04</p>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+        </div>
+        <h3 class="service-name">Canva &amp; Creative Design</h3>
+        <p class="service-desc">Scroll-stopping visuals including feed posts, carousel designs, reel covers, story templates, and cohesive brand content.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <p class="service-num">05</p>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <h3 class="service-name">Product Branding</h3>
+        <p class="service-desc">Building brand identity from the ground up — visual language, content pillars, and storytelling that connects products to people.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <p class="service-num">06</p>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <h3 class="service-name">Content Calendar Planning</h3>
+        <p class="service-desc">Structured monthly calendars with themes, captions, and posting schedules aligned to brand goals and seasonal opportunities.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="container">
+    <p class="section-label reveal">Case Studies</p>
+    <h2 class="section-title reveal">Selected <em>Work</em></h2>
+    <div class="work-grid">
+
+      <div class="work-card reveal">
+        <p class="work-card-label">Case Study 01 — Instagram Page Management</p>
+        <div class="work-card-accent">3 Mo.<br>Timeline</div>
+        <h3 class="work-card-title">Brand Presence &amp; Organic Engagement</h3>
+        <p class="work-card-desc">
+          Objective: build consistent brand presence and grow organic engagement through strategic content. 
+          Curated mix of educational posts, behind-the-scenes content, and product highlights with cohesive 
+          visual branding. Implemented trending audio reels, interactive stories, and community-driven 
+          engagement tactics.
+        </p>
+        <div class="work-metrics">
+          <div>
+            <span class="work-metric-val">+45%</span>
+            <span class="work-metric-lbl">Reach Increase</span>
+          </div>
+          <div>
+            <span class="work-metric-val">+62%</span>
+            <span class="work-metric-lbl">Engagement Rate</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-card reveal">
+        <p class="work-card-label">Case Study 02 — UNIDIF Planner Brand</p>
+        <div class="work-card-accent">Ground<br>Up</div>
+        <h3 class="work-card-title">Building a Brand from Zero</h3>
+        <p class="work-card-desc">
+          UNIDIF is a minimal productivity lifestyle planner and diary brand built from the ground up — starting 
+          with zero orders and no social media presence. Developed a cohesive visual identity, content pillars 
+          around productivity and lifestyle aesthetics, and strategic sales campaigns. Generated first orders 
+          through organic social media, transforming an unknown product into a recognized name.
+        </p>
+        <div class="work-metrics">
+          <div>
+            <span class="work-metric-val">0→✓</span>
+            <span class="work-metric-lbl">First Orders</span>
+          </div>
+          <div>
+            <span class="work-metric-val">+38%</span>
+            <span class="work-metric-lbl">Audience Growth</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-card reveal">
+        <p class="work-card-label">Case Study 03 — PSA Legend Pulls</p>
+        <div class="work-card-accent">Pokémon<br>Niche</div>
+        <h3 class="work-card-title">Niche Community Growth &amp; Viral Reels</h3>
+        <p class="work-card-desc">
+          Managed content strategy for a Pokémon card opening channel. Viral reel series "Profit or Loss" 
+          achieved 301K views and 195K accounts reached on a single video. Grew account to 1,400+ followers 
+          with 459.5K views in 30 days. Consistent daily posting of reel content drove a 1m 14s average 
+          watch time — exceptional for the niche.
+        </p>
+        <div class="work-metrics">
+          <div>
+            <span class="work-metric-val">301K</span>
+            <span class="work-metric-lbl">Single Reel Views</span>
+          </div>
+          <div>
+            <span class="work-metric-val">459K</span>
+            <span class="work-metric-lbl">Monthly Views</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-card reveal">
+        <p class="work-card-label">Case Study 04 — Shreemangalam Jewellery</p>
+        <div class="work-card-accent">Brand<br>Collab</div>
+        <h3 class="work-card-title">Gold Chain Mahotsav Campaign</h3>
+        <p class="work-card-desc">
+          Designed and strategized a full promotional campaign for Shreemangalam Jewellery's Gold Chain 
+          Mahotsav in collaboration with Banarsigali. Created luxury event promotional materials featuring 
+          exclusive offers — 20% off making charges, 100% exchange value, weekly lucky draws, and free 
+          gift vouchers — with premium visual branding in gold and royal purple.
+        </p>
+        <div class="work-metrics">
+          <div>
+            <span class="work-metric-val">360°</span>
+            <span class="work-metric-lbl">Campaign Design</span>
+          </div>
+          <div>
+            <span class="work-metric-val">2</span>
+            <span class="work-metric-lbl">Brand Collabs</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results" id="results">
+  <div class="container">
+    <p class="section-label reveal">Analytics</p>
+    <h2 class="section-title reveal">Measurable <em>Results</em></h2>
+    <div class="results-inner">
+      <div class="results-numbers reveal">
+        <div class="result-card">
+          <span class="result-val">+45%</span>
+          <span class="result-lbl">Reach Growth</span>
+        </div>
+        <div class="result-card">
+          <span class="result-val">+62%</span>
+          <span class="result-lbl">Engagement Rate</span>
+        </div>
+        <div class="result-card">
+          <span class="result-val">+38%</span>
+          <span class="result-lbl">Audience Growth</span>
+        </div>
+        <div class="result-card">
+          <span class="result-val">+55%</span>
+          <span class="result-lbl">Reel Performance</span>
+        </div>
+      </div>
+      <div class="results-text reveal">
+        <p>
+          Measurable results that demonstrate the impact of strategic social media marketing. 
+          These metrics reflect consistent effort in content planning, audience engagement, 
+          and data-driven optimization across managed accounts.
+        </p>
+        <p>
+          From a single viral reel hitting 301K views and 1,435 follows, to growing brand 
+          pages from zero to recognized names in their space — every number reflects a 
+          story of deliberate strategy and creative execution.
+        </p>
+        <div class="results-period">Period: Q3–Q4 2025 · 3+ Accounts</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="container">
+    <p class="section-label reveal">How I Work</p>
+    <h2 class="section-title reveal">Marketing <em>Process</em></h2>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="process-dot">01</div>
+        <h3 class="process-step-name">Research</h3>
+        <p class="process-step-desc">Deep dive into audience insights, competitor analysis, and trend research to build a data-driven foundation for every campaign.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-dot">02</div>
+        <h3 class="process-step-name">Content Planning</h3>
+        <p class="process-step-desc">Strategic content calendar creation with themes, captions, and posting schedules aligned to brand goals and audience behavior.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-dot">03</div>
+        <h3 class="process-step-name">Designing</h3>
+        <p class="process-step-desc">Creating scroll-stopping visuals, reel concepts, and branded content using Canva and core design principles for maximum impact.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATION -->
+<section class="cert" id="cert">
+  <div class="container">
+    <p class="section-label reveal">Credentials</p>
+    <h2 class="section-title reveal">Certified <em>Training</em></h2>
+    <div class="cert-inner reveal">
+      <div class="cert-badge">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <div class="cert-info">
+        <h3>Building Construction Practice on Site — Internship Certificate</h3>
+        <p>
+          2 Weeks Offline Internship Training at Invigo Infotech (AICTE Approved · ISO 9001:2015 · MSME Certified). 
+          Completed by Anuj Kumar of Nalanda College of Engineering, Chandi. Assessment score: 92.00%.
+        </p>
+        <p class="cert-detail">Issued: 02 Jan 2026 · Certificate No. NCE2K2403 · CIN: U85490BR2024PTC069312</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <p class="section-label reveal">Let's Connect</p>
+      <h2 class="section-title reveal">Ready to <em>work together?</em></h2>
+      <p class="reveal">
+        Whether you're building a brand from scratch or looking to grow an existing presence, 
+        I'd love to help. Let's build something memorable.
+      </p>
+      <div class="contact-links reveal">
+        <a href="mailto:anubha.shankar@email.com" class="contact-link">
+          <svg class="contact-link-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          anubha.shankar@email.com
+        </a>
+        <a href="https://www.instagram.com/anubha.marketing" target="_blank" class="contact-link">
+          <svg class="contact-link-icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          @anubha.marketing
+        </a>
+        <a href="https://linkedin.com/in/anubhashankar" target="_blank" class="contact-link">
+          <svg class="contact-link-icon" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          linkedin.com/in/anubhashankar
+        </a>
+        <a href="tel:+919876543210" class="contact-link">
+          <svg class="contact-link-icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.85a16 16 0 0 0 6.29 6.29l1.21-1.21a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +91 98765 43210
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">Anubha Shankar</a>
+  <span class="footer-copy">© 2025 Anubha Shankar · Social Media Marketing Portfolio</span>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.addEventListener('mouseenter', () => { cursor.style.opacity = 1; ring.style.opacity = 0.6; });
+  document.addEventListener('mouseleave', () => { cursor.style.opacity = 0; ring.style.opacity = 0; });
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(2)';
+      ring.style.transform = 'translate(-50%, -50%) scale(1.5)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+      ring.style.transform = 'translate(-50%, -50%) scale(1)';
+    });
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth active nav
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
+    });
+  });
+</script>
+</body>
+</html>
